@@ -17,7 +17,7 @@ RUN pnpm build && pnpm prune --prod
 
 # Debian's security update is not yet included in the distroless base.
 # Copy the real package files and status together until the base catches up.
-FROM debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS zlib-security-update
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS zlib-security-update
 RUN apt-get update \
     && apt-get install -y --no-install-recommends 'zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1' \
     && arch="$(dpkg-query -W -f='${Architecture}' zlib1g)" \
